@@ -73,10 +73,20 @@ def test_valid_links(href: str, expected: str) -> None:
 @pytest.mark.parametrize(
     "href",
     [
-        "", "   ", " #top ", "mailto:a@example.org", "tel:123",
-        "javascript:void(0)", "ftp://example.org/a", "https:///path",
-        "//", "https://bad host/", "https://[::1", "http://example.org:abc",
-        "https://example.org:65536", "https://example.org:-1",
+        "",
+        "   ",
+        " #top ",
+        "mailto:a@example.org",
+        "tel:123",
+        "javascript:void(0)",
+        "ftp://example.org/a",
+        "https:///path",
+        "//",
+        "https://bad host/",
+        "https://[::1",
+        "http://example.org:abc",
+        "https://example.org:65536",
+        "https://example.org:-1",
     ],
 )
 def test_invalid_link_does_not_hide_next_link(href: str) -> None:

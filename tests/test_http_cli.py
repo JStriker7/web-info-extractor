@@ -58,8 +58,7 @@ def test_network_failure(http_get: Mock, failure: type[Exception]) -> None:
 
 def test_cli_output(http_get: Mock, capsys: pytest.CaptureFixture[str]) -> None:
     http_get.return_value._content = (
-        b'<title>Demo</title><a href="/z">Z</a><a href="/a">A</a>'
-        b'<a href="/z">Z</a>'
+        b'<title>Demo</title><a href="/z">Z</a><a href="/a">A</a><a href="/z">Z</a>'
     )
     main()
     http_get.assert_called_once_with(URL, timeout=10.0)
