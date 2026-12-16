@@ -1,3 +1,4 @@
+import re
 from dataclasses import dataclass
 from urllib.parse import urljoin, urlsplit
 
@@ -31,6 +32,8 @@ def resolve_link(base_url: str, href: str) -> str | None:
         if parts.scheme not in ("http", "https") or not parts.hostname:
             return None
         if any(char.isspace() for char in parts.netloc):
+            return None
+        if re.search(r"%(?![0-9A-Fa-f]{2})", parts.hostname):
             return None
         # 读取端口时，标准库会检查格式和范围。
         _ = parts.port
