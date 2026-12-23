@@ -1,8 +1,9 @@
 [project]
 name = "web-info-extractor"
 version = "0.1.0"
-description = "Add your description here"
+description = "提取网页标题和 HTTP/HTTPS 链接，补全相对地址，按首次出现顺序去重并统计链接数量。"
 readme = "README.md"
+keywords = ["web-scraping", "html-parsing", "link-extraction", "cli"]
 authors = [
     { name = "JStriker7", email = "yuxinsun2005@163.com" }
 ]
@@ -11,6 +12,9 @@ dependencies = [
     "beautifulsoup4>=4.15.0",
     "requests>=2.34.2",
 ]
+
+[project.urls]
+Repository = "https://github.com/JStriker7/web-info-extractor"
 
 [project.scripts]
 web-info-extractor = "web_info_extractor:main"
